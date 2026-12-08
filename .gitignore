@@ -1,5 +1,6 @@
-# Intermediate build artifacts & QA renders
+# Intermediate build artifacts, generated static site & QA renders
 build/
+_site/
 tools/pdf_tool
 tools/__pycache__/
 *.pyc

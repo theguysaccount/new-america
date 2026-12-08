@@ -2,7 +2,7 @@
 
 > **MODEL BILL E** • **Category:** Clean Energy, Grid, Water, Broadband & Transit Permitting  
 > **Statutory Anchor:** `NEPA §§ 107, 109 (42 U.S.C. §§ 4336a, 4336c, Pub. L. 118–5); APA § 706 (5 U.S.C. § 706); 28 U.S.C. § 2401(a)`  
-> **Download GPO-Formatted PDF:** [`pdfs/05-Clean-Infrastructure-Permitting-Capacity-and-Accountability-Act.pdf`](../pdfs/05-Clean-Infrastructure-Permitting-Capacity-and-Accountability-Act.pdf)
+> **Download Formatted PDF:** [`pdfs/05-Clean-Infrastructure-Permitting-Capacity-and-Accountability-Act.pdf`](../pdfs/05-Clean-Infrastructure-Permitting-Capacity-and-Accountability-Act.pdf)
 
 ---
 

@@ -2,7 +2,7 @@
 
 > **MODEL BILL A** • **Category:** Government Ethics & Open Books Financial Transparency  
 > **Statutory Anchor:** `5 U.S.C. Ch. 131 (§§ 13101, 13103); 26 U.S.C. § 1043`  
-> **Download GPO-Formatted PDF:** [`pdfs/01-Congressional-Financial-Conflict-Prevention-Act.pdf`](../pdfs/01-Congressional-Financial-Conflict-Prevention-Act.pdf)
+> **Download Formatted PDF:** [`pdfs/01-Congressional-Financial-Conflict-Prevention-Act.pdf`](../pdfs/01-Congressional-Financial-Conflict-Prevention-Act.pdf)
 
 ---
 

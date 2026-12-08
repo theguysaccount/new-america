@@ -2,12 +2,17 @@
 # -*- coding: utf-8 -*-
 """
 New America Legislative Build Pipeline
-Reads tools/bills_data.py and generates:
-  1. Git-diffable Markdown bills (bills/*.md)
-  2. GPO-style line-numbered PDFs + 1-page Non-Statutory Explanatory Memoranda (pdfs/*.pdf)
-  3. Complete combined Packet PDF with Cover & Table of Contents (pdfs/00-Complete-Model-Legislation-Packet.pdf)
+Reads tools/bills_data.py (Federal) and tools/state_bills_data.py (State Model Forks) and generates:
+  1. Git-diffable Markdown bills (bills/*.md, states/*.md)
+  2. GPO-style / State-style line-numbered PDFs + 1-page Non-Statutory Explanatory Memoranda
+     (pdfs/*.pdf, pdfs/states/*.pdf)
+  3. Complete combined Packet PDFs with Cover & Table of Contents
+     (pdfs/00-Complete-Model-Legislation-Packet.pdf, pdfs/states/00-Complete-State-Model-Legislation-Packet.pdf)
+
+Pass --markdown-only to regenerate only Markdown files (used by Linux CI checks).
 """
 
+import argparse
 import html
 import subprocess
 import sys
@@ -15,34 +20,40 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 from bills_data import BILLS
+from state_bills_data import STATE_BILLS
 
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 ROOT = Path(__file__).resolve().parent.parent
 TOOLS_DIR = ROOT / "tools"
 BILLS_MD_DIR = ROOT / "bills"
+STATES_MD_DIR = ROOT / "states"
 OUT_PDF_DIR = ROOT / "pdfs"
+OUT_STATE_PDF_DIR = OUT_PDF_DIR / "states"
 BUILD_DIR = ROOT / "build"
 HTML_DIR = BUILD_DIR / "html"
 TMP_PDF_DIR = BUILD_DIR / "tmp_pdfs"
 QA_DIR = BUILD_DIR / "qa_pngs"
 PDF_TOOL = TOOLS_DIR / "pdf_tool"
 
-for d in (BILLS_MD_DIR, OUT_PDF_DIR, HTML_DIR, TMP_PDF_DIR, QA_DIR):
-    d.mkdir(parents=True, exist_ok=True)
-
 
 def esc(s: str) -> str:
     return html.escape(s, quote=True)
 
 
-def build_markdown(bill: dict) -> str:
+def build_markdown(bill: dict, is_state: bool = False) -> str:
     m = bill["memo"]
+    pdf_rel = f"../pdfs/states/{bill['slug']}.pdf" if is_state else f"../pdfs/{bill['slug']}.pdf"
+    enacting = (
+        "*Be it enacted by the Legislature of the State of [State],*"
+        if is_state
+        else "*Be it enacted by the Senate and House of Representatives of the United States of America in Congress assembled,*"
+    )
     lines = [
         f"# {bill['short_title']}",
         "",
         f"> **{bill['code']}** • **Category:** {bill['category']}  ",
         f"> **Statutory Anchor:** `{bill['statutory_anchor']}`  ",
-        f"> **Download GPO-Formatted PDF:** [`pdfs/{bill['slug']}.pdf`](../pdfs/{bill['slug']}.pdf)",
+        f"> **Download Formatted PDF:** [`{pdf_rel.replace('../', '')}`]({pdf_rel})",
         "",
         "---",
         "",
@@ -54,7 +65,7 @@ def build_markdown(bill: dict) -> str:
         "",
         "## Statutory Discussion Draft",
         "",
-        "*Be it enacted by the Senate and House of Representatives of the United States of America in Congress assembled,*",
+        enacting,
         "",
     ]
 
@@ -128,7 +139,7 @@ def build_markdown(bill: dict) -> str:
     return "\n".join(lines)
 
 
-def build_bill_html(bill: dict) -> str:
+def build_bill_html(bill: dict, is_state: bool = False) -> str:
     blocks_html = []
     for sec in bill["sections"]:
         if sec["type"] == "title":
@@ -161,6 +172,25 @@ def build_bill_html(bill: dict) -> str:
             blocks_html.append(f'<div class="block {cls}">{esc(txt)}</div>')
 
     blocks_joined = "\n".join(blocks_html)
+
+    top_heading = "STATE LEGISLATURE MODEL ACT" if is_state else "119TH CONGRESS"
+    top_sub = f"MODEL STATE STATUTE • {bill['code']} • NEW AMERICA" if is_state else f"2D SESSION • {bill['code']} • NEW AMERICA"
+    chamber_hdr = (
+        "IN THE LEGISLATURE OF THE STATE OF [STATE]"
+        if is_state
+        else "IN THE SENATE AND HOUSE OF REPRESENTATIVES OF THE UNITED STATES"
+    )
+    chamber_sub = (
+        "New America Open-Source State Model Discussion Draft — December 2026 (Adaptable for Any State Legislature)"
+        if is_state
+        else "New America Open-Source Model Discussion Draft — December 2026 (Not Official Introduced Legislation)"
+    )
+    act_banner = "AN ACT" if is_state else "A BILL"
+    enacting = (
+        "Be it enacted by the Legislature of the State of [State],"
+        if is_state
+        else "Be it enacted by the Senate and House of Representatives of the United States of America in Congress assembled,"
+    )
 
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -245,13 +275,13 @@ def build_bill_html(bill: dict) -> str:
   }}
   .congress-block .session {{
     display: block;
-    font-size: 8.2pt;
+    font-size: 8.1pt;
     color: #4b5563;
     margin-top: 2pt;
   }}
   .draft-pill {{
     font-family: "Helvetica Neue", Arial, sans-serif;
-    font-size: 7.5pt;
+    font-size: 7.4pt;
     font-weight: 600;
     letter-spacing: 0.12em;
     text-transform: uppercase;
@@ -262,9 +292,9 @@ def build_bill_html(bill: dict) -> str:
   }}
   .bill-number {{
     text-align: center;
-    font-size: 20pt;
+    font-size: 19pt;
     font-weight: 700;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.13em;
     margin: 4pt 0 10pt 0;
     line-height: 1.2;
   }}
@@ -284,7 +314,7 @@ def build_bill_html(bill: dict) -> str:
   }}
   .chamber-header {{
     text-align: center;
-    font-size: 9.2pt;
+    font-size: 9.1pt;
     font-weight: 700;
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -293,7 +323,7 @@ def build_bill_html(bill: dict) -> str:
   }}
   .chamber-sub {{
     text-align: center;
-    font-size: 8.6pt;
+    font-size: 8.5pt;
     font-style: italic;
     color: #374151;
     line-height: 14pt;
@@ -398,29 +428,14 @@ def build_bill_html(bill: dict) -> str:
     text-indent: 0.28in;
     margin-top: 8pt;
   }}
-  .sec-num {{
-    font-weight: 700;
-    letter-spacing: 0.02em;
-  }}
-  .sec-head {{
+  .sec-num, .sec-head {{
     font-weight: 700;
     letter-spacing: 0.015em;
   }}
-  .p0 {{
-    text-indent: 0.28in;
-  }}
-  .p1 {{
-    padding-left: 0.22in;
-    text-indent: 0.22in;
-  }}
-  .p2 {{
-    padding-left: 0.52in;
-    text-indent: 0.22in;
-  }}
-  .p3 {{
-    padding-left: 0.82in;
-    text-indent: 0.22in;
-  }}
+  .p0 {{ text-indent: 0.28in; }}
+  .p1 {{ padding-left: 0.22in; text-indent: 0.22in; }}
+  .p2 {{ padding-left: 0.52in; text-indent: 0.22in; }}
+  .p3 {{ padding-left: 0.82in; text-indent: 0.22in; }}
   .end-mark {{
     text-align: center;
     font-size: 9pt;
@@ -436,7 +451,7 @@ def build_bill_html(bill: dict) -> str:
 <div id="pages"></div>
 
 <div id="staging">
-  <div class="block enacting">Be it enacted by the Senate and House of Representatives of the United States of America in Congress assembled,</div>
+  <div class="block enacting">{esc(enacting)}</div>
   {blocks_joined}
   <div class="block end-mark">Æ</div>
 </div>
@@ -445,18 +460,18 @@ def build_bill_html(bill: dict) -> str:
   <div class="masthead">
     <div class="masthead-top">
       <div class="congress-block">
-        119TH CONGRESS
-        <span class="session">2D SESSION • {esc(bill['code'])} • NEW AMERICA</span>
+        {esc(top_heading)}
+        <span class="session">{esc(top_sub)}</span>
       </div>
       <div class="draft-pill">Open-Source Discussion Draft</div>
     </div>
     <div class="bill-number">{esc(bill['chamber_line'])}</div>
     <div class="long-title">{esc(bill['long_title'])}</div>
     <div class="double-rule"></div>
-    <div class="chamber-header">IN THE SENATE AND HOUSE OF REPRESENTATIVES OF THE UNITED STATES</div>
-    <div class="chamber-sub">New America Open-Source Model Discussion Draft — December 2026 (Not Official Introduced Legislation)</div>
+    <div class="chamber-header">{esc(chamber_hdr)}</div>
+    <div class="chamber-sub">{esc(chamber_sub)}</div>
     <div class="thin-rule"></div>
-    <div class="act-banner">A BILL</div>
+    <div class="act-banner">{esc(act_banner)}</div>
   </div>
 </template>
 
@@ -722,12 +737,8 @@ def build_memo_html(bill: dict) -> str:
     padding: 7.5pt 9pt;
     background: #f8fafc;
   }}
-  .card.pro {{
-    border-top: 2.5pt solid #1e3a5f;
-  }}
-  .card.con {{
-    border-top: 2.5pt solid #64748b;
-  }}
+  .card.pro {{ border-top: 2.5pt solid #1e3a5f; }}
+  .card.con {{ border-top: 2.5pt solid #64748b; }}
   .card-title {{
     font-size: 7.5pt;
     font-weight: 700;
@@ -805,7 +816,7 @@ def build_memo_html(bill: dict) -> str:
 """
 
 
-def build_packet_cover_html(toc_entries: list) -> str:
+def build_packet_cover_html(toc_entries: list, is_state: bool = False) -> str:
     rows = []
     for entry in toc_entries:
         rows.append(
@@ -820,148 +831,66 @@ def build_packet_cover_html(toc_entries: list) -> str:
         )
     rows_html = "\n".join(rows)
 
+    kicker = (
+        "New America • Open-Source Civic Workspace • State Legislature Forks"
+        if is_state
+        else "New America • Open-Source Civic Workspace • 119th Congress, 2d Session"
+    )
+    heading = (
+        "New America:<br>State Model Legislation Packet"
+        if is_state
+        else "New America:<br>Model Federal Legislation Packet"
+    )
+    subtitle = (
+        "Three unranked, state-legislature-ready model statutes—covering rental housing fee clarity "
+        "&amp; tax visibility, farmers’ &amp; e-waste right to repair, and State Employee Health Plan "
+        "site-neutrality &amp; Open Books healthcare spending—designed for rapid enactment in any State."
+        if is_state
+        else "Five unranked, open-source Federal discussion drafts—covering congressional &amp; senior-staff "
+        "ethics, hospital &amp; drug net-price transparency, rental housing &amp; tax-visibility pricing, "
+        "farmers’ &amp; e-waste right to repair, and clean-infrastructure permitting capacity—each paired "
+        "with a balanced Non-Statutory Explanatory Memorandum."
+    )
+
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>New America — Model Federal Legislation Packet</title>
+<title>New America — Legislation Packet</title>
 <style>
-  @page {{
-    size: 8.5in 11in;
-    margin: 0;
-  }}
-  * {{
-    box-sizing: border-box;
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
-  }}
+  @page {{ size: 8.5in 11in; margin: 0; }}
+  * {{ box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }}
   html, body {{
-    margin: 0;
-    padding: 0;
-    background: #fff;
-    color: #0f172a;
+    margin: 0; padding: 0; background: #fff; color: #0f172a;
     font-family: "Helvetica Neue", -apple-system, BlinkMacSystemFont, Arial, sans-serif;
   }}
   .cover {{
-    width: 8.5in;
-    height: 11in;
-    padding: 0.85in 0.85in 0.78in 0.85in;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
+    width: 8.5in; height: 11in; padding: 0.85in 0.85in 0.78in 0.85in;
+    display: flex; flex-direction: column; justify-content: space-between;
   }}
-  .top-rule {{
-    border-top: 4pt solid #1e3a5f;
-    border-bottom: 1pt solid #94a3b8;
-    height: 8pt;
-    margin-bottom: 22pt;
-  }}
-  .kicker {{
-    font-size: 8.4pt;
-    font-weight: 700;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: #1e3a5f;
-    margin-bottom: 10pt;
-  }}
-  h1 {{
-    font-family: "Georgia", serif;
-    font-size: 27pt;
-    line-height: 1.16;
-    font-weight: 700;
-    margin: 0 0 11pt 0;
-    color: #0f172a;
-  }}
-  .subtitle {{
-    font-family: "Georgia", serif;
-    font-size: 11.2pt;
-    line-height: 1.54;
-    color: #334155;
-    max-width: 6.45in;
-    margin: 0 0 20pt 0;
-  }}
-  .note-box {{
-    background: #f8fafc;
-    border-left: 3pt solid #1e3a5f;
-    padding: 9.5pt 13.5pt;
-    margin-bottom: 20pt;
-    font-size: 8.6pt;
-    line-height: 1.48;
-    color: #334155;
-  }}
-  .note-box strong {{
-    color: #0f172a;
-  }}
-  .toc-label {{
-    font-size: 8.1pt;
-    font-weight: 700;
-    letter-spacing: 0.13em;
-    text-transform: uppercase;
-    color: #1e3a5f;
-    margin-bottom: 7pt;
-  }}
-  table.toc {{
-    width: 100%;
-    border-collapse: collapse;
-    border-top: 1.2pt solid #1e3a5f;
-  }}
-  table.toc td {{
-    padding: 8.5pt 6pt;
-    border-bottom: 0.6pt solid #e2e8f0;
-    vertical-align: top;
-  }}
-  .code-col {{
-    width: 16%;
-    font-size: 7.8pt;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    color: #1e3a5f;
-    padding-top: 10pt;
-  }}
-  .bill-t {{
-    font-family: "Georgia", serif;
-    font-size: 10.4pt;
-    font-weight: 700;
-    color: #0f172a;
-    margin-bottom: 2pt;
-  }}
-  .bill-sub {{
-    font-size: 7.9pt;
-    color: #475569;
-    line-height: 1.36;
-  }}
-  .pg-col {{
-    width: 10%;
-    text-align: right;
-    font-family: "Georgia", serif;
-    font-size: 9.8pt;
-    font-weight: 700;
-    color: #1e3a5f;
-    white-space: nowrap;
-  }}
-  .bottom-meta {{
-    border-top: 0.8pt solid #cbd5e1;
-    padding-top: 9pt;
-    display: flex;
-    justify-content: space-between;
-    gap: 24pt;
-    font-size: 7.6pt;
-    color: #64748b;
-  }}
+  .top-rule {{ border-top: 4pt solid #1e3a5f; border-bottom: 1pt solid #94a3b8; height: 8pt; margin-bottom: 22pt; }}
+  .kicker {{ font-size: 8.4pt; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #1e3a5f; margin-bottom: 10pt; }}
+  h1 {{ font-family: "Georgia", serif; font-size: 27pt; line-height: 1.16; font-weight: 700; margin: 0 0 11pt 0; color: #0f172a; }}
+  .subtitle {{ font-family: "Georgia", serif; font-size: 11.2pt; line-height: 1.54; color: #334155; max-width: 6.45in; margin: 0 0 20pt 0; }}
+  .note-box {{ background: #f8fafc; border-left: 3pt solid #1e3a5f; padding: 9.5pt 13.5pt; margin-bottom: 20pt; font-size: 8.6pt; line-height: 1.48; color: #334155; }}
+  .note-box strong {{ color: #0f172a; }}
+  .toc-label {{ font-size: 8.1pt; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: #1e3a5f; margin-bottom: 7pt; }}
+  table.toc {{ width: 100%; border-collapse: collapse; border-top: 1.2pt solid #1e3a5f; }}
+  table.toc td {{ padding: 8.5pt 6pt; border-bottom: 0.6pt solid #e2e8f0; vertical-align: top; }}
+  .code-col {{ width: 17%; font-size: 7.8pt; font-weight: 700; letter-spacing: 0.08em; color: #1e3a5f; padding-top: 10pt; }}
+  .bill-t {{ font-family: "Georgia", serif; font-size: 10.4pt; font-weight: 700; color: #0f172a; margin-bottom: 2pt; }}
+  .bill-sub {{ font-size: 7.9pt; color: #475569; line-height: 1.36; }}
+  .pg-col {{ width: 10%; text-align: right; font-family: "Georgia", serif; font-size: 9.8pt; font-weight: 700; color: #1e3a5f; white-space: nowrap; }}
+  .bottom-meta {{ border-top: 0.8pt solid #cbd5e1; padding-top: 9pt; display: flex; justify-content: space-between; gap: 24pt; font-size: 7.6pt; color: #64748b; }}
 </style>
 </head>
 <body>
   <div class="cover">
     <div>
       <div class="top-rule"></div>
-      <div class="kicker">New America • Open-Source Civic Workspace • 119th Congress, 2d Session</div>
-      <h1>New America:<br>Model Federal Legislation Packet</h1>
-      <p class="subtitle">
-        Five unranked, open-source Federal discussion drafts—covering congressional &amp; senior-staff
-        ethics, hospital &amp; drug net-price transparency, rental housing &amp; tax-visibility pricing,
-        farmers’ &amp; e-waste right to repair, and clean-infrastructure permitting capacity—each paired
-        with a balanced Non-Statutory Explanatory Memorandum.
-      </p>
+      <div class="kicker">{esc(kicker)}</div>
+      <h1>{heading}</h1>
+      <p class="subtitle">{subtitle}</p>
 
       <div class="note-box">
         <strong>Open-Source &amp; Participatory Governance Note:</strong> Published in the public domain
@@ -981,7 +910,7 @@ def build_packet_cover_html(toc_entries: list) -> str:
 
     <div class="bottom-meta">
       <span>Prepared December 2026 • github.com/theguysaccount/new-america (CC0 1.0 Public Domain)</span>
-      <span>US Letter • GPO-Style Line-Numbered Statutory Text + Explanatory Memoranda</span>
+      <span>US Letter • Line-Numbered Statutory Text + Explanatory Memoranda</span>
     </div>
   </div>
 </body>
@@ -1010,23 +939,31 @@ def pdf_page_count(pdf_path: Path) -> int:
     return int(line.split(":")[1].strip().split()[0])
 
 
-def main():
+def build_group(bills_list: list, md_dir: Path, pdf_dir: Path, packet_name: str, is_state: bool, markdown_only: bool):
+    md_dir.mkdir(parents=True, exist_ok=True)
+    pdf_dir.mkdir(parents=True, exist_ok=True)
+
     merged_bill_pdfs = []
     toc_entries = []
     running_page = 2
+    prefix = "state-" if is_state else "fed-"
 
-    for bill in BILLS:
+    for bill in bills_list:
         slug = bill["slug"]
-        md_path = BILLS_MD_DIR / f"{bill['md_slug']}.md"
-        md_path.write_text(build_markdown(bill), encoding="utf-8")
+        md_path = md_dir / f"{bill['md_slug']}.md"
+        md_path.write_text(build_markdown(bill, is_state=is_state), encoding="utf-8")
 
-        bill_html = HTML_DIR / f"{slug}-bill.html"
-        memo_html = HTML_DIR / f"{slug}-memo.html"
-        bill_pdf = TMP_PDF_DIR / f"{slug}-bill.pdf"
-        memo_pdf = TMP_PDF_DIR / f"{slug}-memo.pdf"
-        final_pdf = OUT_PDF_DIR / f"{slug}.pdf"
+        if markdown_only:
+            print(f"Markdown synced: {md_path.relative_to(ROOT)}")
+            continue
 
-        bill_html.write_text(build_bill_html(bill), encoding="utf-8")
+        bill_html = HTML_DIR / f"{prefix}{slug}-bill.html"
+        memo_html = HTML_DIR / f"{prefix}{slug}-memo.html"
+        bill_pdf = TMP_PDF_DIR / f"{prefix}{slug}-bill.pdf"
+        memo_pdf = TMP_PDF_DIR / f"{prefix}{slug}-memo.pdf"
+        final_pdf = pdf_dir / f"{slug}.pdf"
+
+        bill_html.write_text(build_bill_html(bill, is_state=is_state), encoding="utf-8")
         memo_html.write_text(build_memo_html(bill), encoding="utf-8")
 
         chrome_pdf(bill_html, bill_pdf)
@@ -1039,7 +976,7 @@ def main():
         pages = pdf_page_count(final_pdf)
         bill_pages = pdf_page_count(bill_pdf)
         memo_pages = pdf_page_count(memo_pdf)
-        print(f"Built {final_pdf.name}: {pages} pages ({bill_pages} statutory + {memo_pages} memo) + {md_path.name}")
+        print(f"Built {final_pdf.relative_to(ROOT)}: {pages} pages ({bill_pages} statutory + {memo_pages} memo)")
 
         toc_entries.append({
             "code": bill["code"],
@@ -1051,18 +988,34 @@ def main():
         running_page += pages
         merged_bill_pdfs.append(final_pdf)
 
-    cover_html = HTML_DIR / "00-packet-cover.html"
-    cover_pdf = TMP_PDF_DIR / "00-packet-cover.pdf"
-    packet_pdf = OUT_PDF_DIR / "00-Complete-Model-Legislation-Packet.pdf"
+    if markdown_only:
+        return
 
-    cover_html.write_text(build_packet_cover_html(toc_entries), encoding="utf-8")
+    cover_html = HTML_DIR / f"{prefix}packet-cover.html"
+    cover_pdf = TMP_PDF_DIR / f"{prefix}packet-cover.pdf"
+    packet_pdf = pdf_dir / packet_name
+
+    cover_html.write_text(build_packet_cover_html(toc_entries, is_state=is_state), encoding="utf-8")
     chrome_pdf(cover_html, cover_pdf)
 
     subprocess.run(
         [str(PDF_TOOL), "merge", str(packet_pdf), str(cover_pdf)] + [str(p) for p in merged_bill_pdfs],
         check=True,
     )
-    print(f"Built {packet_pdf.name}: {pdf_page_count(packet_pdf)} total pages")
+    print(f"Built {packet_pdf.relative_to(ROOT)}: {pdf_page_count(packet_pdf)} total pages")
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--markdown-only", action="store_true", help="Regenerate only Markdown bills (CI safe)")
+    args = parser.parse_args()
+
+    if not args.markdown_only:
+        for d in (HTML_DIR, TMP_PDF_DIR, QA_DIR):
+            d.mkdir(parents=True, exist_ok=True)
+
+    build_group(BILLS, BILLS_MD_DIR, OUT_PDF_DIR, "00-Complete-Model-Legislation-Packet.pdf", False, args.markdown_only)
+    build_group(STATE_BILLS, STATES_MD_DIR, OUT_STATE_PDF_DIR, "00-Complete-State-Model-Legislation-Packet.pdf", True, args.markdown_only)
 
 
 if __name__ == "__main__":

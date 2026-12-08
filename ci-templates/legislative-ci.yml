@@ -1,0 +1,52 @@
+name: Legislative & Schema Integrity CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build static civic hub (_site)
+        run: python3 tools/build_site.py
+
+      - name: Run legislative, balance, Markdown-sync, and Open Books schema checks
+        run: python3 tools/validate_repo.py
+
+      - name: Post PR verification summary
+        if: github.event_name == 'pull_request'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const body = [
+              "### New America Legislative CI Verification",
+              "",
+              "- **Statutory Structure & Severability:** Passed across all Federal & State bills.",
+              "- **Balanced Trade-Off Check:** Verified every bill includes both Proponent Case and Critic Objections in its Non-Statutory Explanatory Memorandum.",
+              "- **Markdown Synchronization:** Zero drift between `tools/*_data.py` and `bills/*.md` + `states/*.md`.",
+              "- **Open Books JSON Schemas:** All Draft 2020-12 schemas valid.",
+              "- **Civic Web Hub Build:** `_site/` built cleanly with all bill, research, governance, and Open Books pages verified.",
+              "",
+              "_Note: If you edited statutory text in `tools/*_data.py`, maintainers will rebuild the GPO-formatted PDFs in `pdfs/` upon merge if not already regenerated locally._"
+            ].join("\n");
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body
+            });

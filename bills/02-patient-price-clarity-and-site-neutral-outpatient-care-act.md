@@ -2,7 +2,7 @@
 
 > **MODEL BILL B** • **Category:** Healthcare Pricing, Drug Net-Price & Open Books Medicare Ledger  
 > **Statutory Anchor:** `Social Security Act § 1833(t) (42 U.S.C. § 1395l(t)); PHS Act § 2718(e) (42 U.S.C. § 300gg-18(e))`  
-> **Download GPO-Formatted PDF:** [`pdfs/02-Patient-Price-Clarity-and-Site-Neutral-Outpatient-Care-Act.pdf`](../pdfs/02-Patient-Price-Clarity-and-Site-Neutral-Outpatient-Care-Act.pdf)
+> **Download Formatted PDF:** [`pdfs/02-Patient-Price-Clarity-and-Site-Neutral-Outpatient-Care-Act.pdf`](../pdfs/02-Patient-Price-Clarity-and-Site-Neutral-Outpatient-Care-Act.pdf)
 
 ---
 

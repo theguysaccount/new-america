@@ -2,7 +2,7 @@
 
 > **MODEL BILL D** • **Category:** Farmers’ Right to Repair, E-Waste Reduction & Ownership Freedom  
 > **Statutory Anchor:** `FTC Act § 5 (15 U.S.C. § 45); Magnuson-Moss Warranty Act § 102(c) (15 U.S.C. § 2302(c))`  
-> **Download GPO-Formatted PDF:** [`pdfs/04-Fair-Access-to-Diagnostic-and-Repair-Data-Act.pdf`](../pdfs/04-Fair-Access-to-Diagnostic-and-Repair-Data-Act.pdf)
+> **Download Formatted PDF:** [`pdfs/04-Fair-Access-to-Diagnostic-and-Repair-Data-Act.pdf`](../pdfs/04-Fair-Access-to-Diagnostic-and-Repair-Data-Act.pdf)
 
 ---
 

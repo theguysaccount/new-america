@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://theguysaccount.github.io/new-america/schemas/open-books-hospital-medicare-spending.schema.json",
+  "title": "Open Books Medicare Hospital Spending Ledger Schema (Model Bill B, Sec. 203)",
+  "description": "Quarterly public-domain schema publishing per-hospital Medicare Part A & Part B outlays, DRG/APC benchmarks, off-campus facility-fee share, and nonprofit charity-care comparisons.",
+  "type": "object",
+  "required": ["schema_version", "reporting_period", "published_at", "hospitals"],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "reporting_period": { "type": "string", "description": "e.g., FY2026 or 2026-Q4" },
+    "published_at": { "type": "string", "format": "date-time" },
+    "license": { "type": "string", "const": "CC0-1.0" },
+    "hospitals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "cms_ccn",
+          "facility_name",
+          "state",
+          "ownership_type",
+          "medicare_part_a_outlays_usd",
+          "medicare_part_b_outlays_usd",
+          "off_campus_facility_fee_share_pct",
+          "price_transparency_compliant"
+        ],
+        "properties": {
+          "cms_ccn": { "type": "string", "description": "6-character CMS Certification Number." },
+          "facility_name": { "type": "string" },
+          "parent_health_system": { "type": ["string", "null"] },
+          "city": { "type": "string" },
+          "state": { "type": "string", "pattern": "^[A-Z]{2}$" },
+          "ownership_type": { "type": "string", "enum": ["nonprofit", "for_profit", "government_public", "critical_access_rural"] },
+          "medicare_part_a_outlays_usd": { "type": "number", "minimum": 0 },
+          "medicare_part_b_outlays_usd": { "type": "number", "minimum": 0 },
+          "off_campus_facility_fee_share_pct": { "type": "number", "minimum": 0, "maximum": 100 },
+          "reported_charity_care_usd": { "type": ["number", "null"], "minimum": 0 },
+          "estimated_tax_exemption_benefit_usd": { "type": ["number", "null"], "minimum": 0 },
+          "price_transparency_compliant": { "type": "boolean" },
+          "top_service_benchmarks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["code_type", "code", "description", "hospital_avg_medicare_usd", "national_median_usd"],
+              "properties": {
+                "code_type": { "type": "string", "enum": ["DRG", "APC"] },
+                "code": { "type": "string" },
+                "description": { "type": "string" },
+                "hospital_avg_medicare_usd": { "type": "number", "minimum": 0 },
+                "regional_median_usd": { "type": ["number", "null"], "minimum": 0 },
+                "national_median_usd": { "type": "number", "minimum": 0 }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -2,7 +2,7 @@
 
 > **MODEL BILL C** • **Category:** Affordable Housing Fee Clarity, Tax Visibility & Anti-Drip Pricing  
 > **Statutory Anchor:** `Federal Trade Commission Act §§ 5 & 18 (15 U.S.C. §§ 45, 57a)`  
-> **Download GPO-Formatted PDF:** [`pdfs/03-Honest-Upfront-Pricing-Act.pdf`](../pdfs/03-Honest-Upfront-Pricing-Act.pdf)
+> **Download Formatted PDF:** [`pdfs/03-Honest-Upfront-Pricing-Act.pdf`](../pdfs/03-Honest-Upfront-Pricing-Act.pdf)
 
 ---
 
