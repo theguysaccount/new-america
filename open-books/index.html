@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Books Data Schemas — New America</title>
+<meta name="description" content="Open-source collaborative legislative workspace (CC0 1.0): Federal and State model bills, GPO PDFs, Open Books schemas, and participatory governance research.">
+<link rel="stylesheet" href="/new-america/assets/style.css">
+<script src="/new-america/assets/theme.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/new-america/">
+      <span class="brand-mark">N</span>
+      <span>New America</span>
+      <span class="brand-tag">CC0 Public Domain</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="/new-america/">Bills &amp; Forks</a>
+      <a href="/new-america/open-books/" class="active">Open Books Schemas</a>
+      <a href="/new-america/research/">Research</a>
+      <a href="/new-america/governance/">Governance</a>
+      <a href="https://github.com/theguysaccount/new-america" target="_blank" rel="noopener">GitHub ↗</a>
+      <button type="button" class="theme-btn" onclick="toggleTheme()" aria-label="Toggle color theme">
+        <span id="theme-label">Dark</span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+    <section class="bill-header">
+      <div class="container-narrow">
+        <div class="eyebrow">Open Books Machine-Readable Specifications • JSON Schema Draft 2020-12</div>
+        <h1>Open Books Civic Data Schemas</h1>
+        <p class="hero-sub" style="margin-bottom:0;">
+          Every transparency provision in New America is paired with a concrete, public-domain (CC0 1.0)
+          JSON Schema so federal and state portals—and independent civic mirrors like ACP’s Open Books site—can
+          publish verified monthly and quarterly records with zero logins, zero fees, and zero scanned-PDF friction.
+        </p>
+      </div>
+    </section>
+    <section class="section-block">
+      <div class="container-narrow prose">
+        
+        <div style="margin-bottom:28px;">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+            <div>
+              <span class="badge badge-fed">Model Bill A, Sec. 6</span>
+              <h2 style="margin:6px 0 0;border:none;padding:0;">Monthly Congressional &amp; Senior Staff Holdings</h2>
+            </div>
+            <a class="btn btn-sm" href="/new-america/schemas/open-books-congressional-holdings.schema.json" target="_blank" rel="noopener">Raw JSON Schema ↗</a>
+          </div>
+          <pre class="schema-box">{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;$id&quot;: &quot;https://theguysaccount.github.io/new-america/schemas/open-books-congressional-holdings.schema.json&quot;,
+  &quot;title&quot;: &quot;Open Books Monthly Congressional &amp; Senior Staff Financial Disclosure Ledger (Model Bill A)&quot;,
+  &quot;description&quot;: &quot;Public-domain monthly machine-readable schema for holdings, blind-trust certifications, permitted transactions, and civil penalties under Sec. 6 of the Congressional Financial Conflict Prevention Act (Model Bill A).&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;required&quot;: [&quot;schema_version&quot;, &quot;reporting_month&quot;, &quot;published_at&quot;, &quot;publisher&quot;, &quot;records&quot;],
+  &quot;properties&quot;: {
+    &quot;schema_version&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;const&quot;: &quot;1.0.0&quot; },
+    &quot;reporting_month&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;pattern&quot;: &quot;^[0-9]{4}-(0[1-9]|1[0-2])$&quot;,
+      &quot;description&quot;: &quot;Calendar month covered (YYYY-MM).&quot;
+    },
+    &quot;published_at&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;format&quot;: &quot;date-time&quot; },
+    &quot;publisher&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;enum&quot;: [&quot;clerk_of_the_house&quot;, &quot;secretary_of_the_senate&quot;, &quot;joint_open_books_portal&quot;]
+    },
+    &quot;license&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;const&quot;: &quot;CC0-1.0&quot; },
+    &quot;records&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;object&quot;,
+        &quot;required&quot;: [
+          &quot;official_id&quot;,
+          &quot;full_name&quot;,
+          &quot;chamber&quot;,
+          &quot;role_tier&quot;,
+          &quot;compliance_status&quot;,
+          &quot;holdings&quot;,
+          &quot;transactions&quot;,
+          &quot;penalties&quot;
+        ],
+        &quot;properties&quot;: {
+          &quot;official_id&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;description&quot;: &quot;Bioguide ID (Members) or canonical Congressional Staff Registry ID.&quot; },
+          &quot;full_name&quot;: { &quot;type&quot;: &quot;string&quot; },
+          &quot;chamber&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;enum&quot;: [&quot;house&quot;, &quot;senate&quot;, &quot;joint&quot;] },
+          &quot;state_or_committee&quot;: { &quot;type&quot;: &quot;string&quot; },
+          &quot;role_tier&quot;: {
+            &quot;type&quot;: &quot;string&quot;,
+            &quot;enum&quot;: [
+              &quot;member_of_congress&quot;,
+              &quot;senior_staff_gs15_120pct&quot;,
+              &quot;chief_of_staff&quot;,
+              &quot;committee_staff_director&quot;,
+              &quot;general_counsel&quot;,
+              &quot;legislative_director&quot;
+            ]
+          },
+          &quot;compliance_status&quot;: {
+            &quot;type&quot;: &quot;string&quot;,
+            &quot;enum&quot;: [&quot;compliant_divested&quot;, &quot;compliant_blind_trust&quot;, &quot;transition_window&quot;, &quot;violation_pending&quot;, &quot;violation_assessed&quot;]
+          },
+          &quot;blind_trust_certified&quot;: { &quot;type&quot;: &quot;boolean&quot; },
+          &quot;holdings&quot;: {
+            &quot;type&quot;: &quot;array&quot;,
+            &quot;items&quot;: {
+              &quot;type&quot;: &quot;object&quot;,
+              &quot;required&quot;: [&quot;owner&quot;, &quot;asset_name&quot;, &quot;asset_class&quot;, &quot;permitted_category&quot;, &quot;value_usd_min&quot;, &quot;value_usd_max&quot;],
+              &quot;properties&quot;: {
+                &quot;owner&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;enum&quot;: [&quot;self&quot;, &quot;spouse&quot;, &quot;dependent_child&quot;, &quot;joint&quot;] },
+                &quot;asset_name&quot;: { &quot;type&quot;: &quot;string&quot; },
+                &quot;ticker_or_cusip&quot;: { &quot;type&quot;: [&quot;string&quot;, &quot;null&quot;] },
+                &quot;asset_class&quot;: {
+                  &quot;type&quot;: &quot;string&quot;,
+                  &quot;enum&quot;: [&quot;broad_etf_or_mutual_fund&quot;, &quot;us_treasury&quot;, &quot;municipal_bond&quot;, &quot;retirement_tsp&quot;, &quot;preexisting_small_business_or_farm&quot;, &quot;qualified_blind_trust&quot;, &quot;spousal_employer_equity_vesting&quot;, &quot;prohibited_covered_investment&quot;]
+                },
+                &quot;permitted_category&quot;: { &quot;type&quot;: &quot;boolean&quot; },
+                &quot;value_usd_min&quot;: { &quot;type&quot;: &quot;number&quot;, &quot;minimum&quot;: 0 },
+                &quot;value_usd_max&quot;: { &quot;type&quot;: &quot;number&quot;, &quot;minimum&quot;: 0 },
+                &quot;recusal_filed&quot;: { &quot;type&quot;: &quot;boolean&quot; }
+              }
+            }
+          },
+          &quot;transactions&quot;: {
+            &quot;type&quot;: &quot;array&quot;,
+            &quot;items&quot;: {
+              &quot;type&quot;: &quot;object&quot;,
+              &quot;required&quot;: [&quot;transaction_date&quot;, &quot;owner&quot;, &quot;action&quot;, &quot;asset_name&quot;, &quot;amount_usd_exact_or_mid&quot;, &quot;sec_1043_rollover&quot;],
+              &quot;properties&quot;: {
+                &quot;transaction_date&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;format&quot;: &quot;date&quot; },
+                &quot;owner&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;enum&quot;: [&quot;self&quot;, &quot;spouse&quot;, &quot;dependent_child&quot;, &quot;joint&quot;] },
+                &quot;action&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;enum&quot;: [&quot;mandatory_divestment&quot;, &quot;permitted_fund_purchase&quot;, &quot;permitted_fund_sale&quot;, &quot;spousal_vesting_sale&quot;, &quot;prohibited_trade&quot;] },
+                &quot;asset_name&quot;: { &quot;type&quot;: &quot;string&quot; },
+                &quot;ticker_or_cusip&quot;: { &quot;type&quot;: [&quot;string&quot;, &quot;null&quot;] },
+                &quot;amount_usd_exact_or_mid&quot;: { &quot;type&quot;: &quot;number&quot;, &quot;minimum&quot;: 0 },
+                &quot;sec_1043_rollover&quot;: { &quot;type&quot;: &quot;boolean&quot; }
+              }
+            }
+          },
+          &quot;penalties&quot;: {
+            &quot;type&quot;: &quot;array&quot;,
+            &quot;items&quot;: {
+              &quot;type&quot;: &quot;object&quot;,
+              &quot;required&quot;: [&quot;determination_date&quot;, &quot;violation_summary&quot;, &quot;penalty_usd&quot;, &quot;waived&quot;],
+              &quot;properties&quot;: {
+                &quot;determination_date&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;format&quot;: &quot;date&quot; },
+                &quot;violation_summary&quot;: { &quot;type&quot;: &quot;string&quot; },
+                &quot;penalty_usd&quot;: { &quot;type&quot;: &quot;number&quot;, &quot;minimum&quot;: 0 },
+                &quot;waived&quot;: { &quot;type&quot;: &quot;boolean&quot;, &quot;description&quot;: &quot;Must be false except documented 10-day clerical brokerage cure with full disgorgement.&quot; }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+</pre>
+        </div>
+        
+        <div style="margin-bottom:28px;">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+            <div>
+              <span class="badge badge-fed">Model Bill B, Sec. 202 &amp; State Model 3</span>
+              <h2 style="margin:6px 0 0;border:none;padding:0;">Quarterly Drug List-Price vs. Net-Price Paid</h2>
+            </div>
+            <a class="btn btn-sm" href="/new-america/schemas/open-books-drug-list-vs-net.schema.json" target="_blank" rel="noopener">Raw JSON Schema ↗</a>
+          </div>
+          <pre class="schema-box">{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;$id&quot;: &quot;https://theguysaccount.github.io/new-america/schemas/open-books-drug-list-vs-net.schema.json&quot;,
+  &quot;title&quot;: &quot;Open Books Prescription Drug List-Price vs. Actual Net-Price Schema (Model Bill B, Sec. 202)&quot;,
+  &quot;description&quot;: &quot;Quarterly machine-readable schema reporting Wholesale Acquisition Cost (list price) alongside actual post-rebate, post-PBM-spread net prices paid across Medicare, commercial payers, and cash.&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;required&quot;: [&quot;schema_version&quot;, &quot;reporting_quarter&quot;, &quot;published_at&quot;, &quot;drugs&quot;],
+  &quot;properties&quot;: {
+    &quot;schema_version&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;const&quot;: &quot;1.0.0&quot; },
+    &quot;reporting_quarter&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;pattern&quot;: &quot;^[0-9]{4}-Q[1-4]$&quot;
+    },
+    &quot;published_at&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;format&quot;: &quot;date-time&quot; },
+    &quot;license&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;const&quot;: &quot;CC0-1.0&quot; },
+    &quot;drugs&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;object&quot;,
+        &quot;required&quot;: [
+          &quot;ndc_11&quot;,
+          &quot;brand_or_generic_name&quot;,
+          &quot;manufacturer_name&quot;,
+          &quot;unit_measure&quot;,
+          &quot;wac_list_price_usd&quot;,
+          &quot;net_price_actually_paid_usd&quot;,
+          &quot;median_patient_oop_usd&quot;
+        ],
+        &quot;properties&quot;: {
+          &quot;ndc_11&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;pattern&quot;: &quot;^[0-9]{11}$&quot; },
+          &quot;brand_or_generic_name&quot;: { &quot;type&quot;: &quot;string&quot; },
+          &quot;nonproprietary_name&quot;: { &quot;type&quot;: &quot;string&quot; },
+          &quot;manufacturer_name&quot;: { &quot;type&quot;: &quot;string&quot; },
+          &quot;unit_measure&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;description&quot;: &quot;e.g., 30-day supply, single infusion vial, per tablet&quot; },
+          &quot;wac_list_price_usd&quot;: { &quot;type&quot;: &quot;number&quot;, &quot;minimum&quot;: 0 },
+          &quot;net_price_actually_paid_usd&quot;: {
+            &quot;type&quot;: &quot;object&quot;,
+            &quot;required&quot;: [&quot;medicare_part_b&quot;, &quot;medicare_part_d&quot;, &quot;commercial_aggregate&quot;, &quot;cash_self_pay&quot;],
+            &quot;properties&quot;: {
+              &quot;medicare_part_b&quot;: { &quot;type&quot;: [&quot;number&quot;, &quot;null&quot;], &quot;minimum&quot;: 0 },
+              &quot;medicare_part_d&quot;: { &quot;type&quot;: [&quot;number&quot;, &quot;null&quot;], &quot;minimum&quot;: 0 },
+              &quot;commercial_aggregate&quot;: { &quot;type&quot;: [&quot;number&quot;, &quot;null&quot;], &quot;minimum&quot;: 0 },
+              &quot;cash_self_pay&quot;: { &quot;type&quot;: [&quot;number&quot;, &quot;null&quot;], &quot;minimum&quot;: 0 }
+            }
+          },
+          &quot;list_to_net_spread_pct&quot;: { &quot;type&quot;: [&quot;number&quot;, &quot;null&quot;] },
+          &quot;median_patient_oop_usd&quot;: { &quot;type&quot;: &quot;number&quot;, &quot;minimum&quot;: 0 }
+        }
+      }
+    }
+  }
+}
+</pre>
+        </div>
+        
+        <div style="margin-bottom:28px;">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+            <div>
+              <span class="badge badge-fed">Model Bill B, Sec. 203 &amp; State Model 3</span>
+              <h2 style="margin:6px 0 0;border:none;padding:0;">Quarterly Per-Hospital Medicare Spending</h2>
+            </div>
+            <a class="btn btn-sm" href="/new-america/schemas/open-books-hospital-medicare-spending.schema.json" target="_blank" rel="noopener">Raw JSON Schema ↗</a>
+          </div>
+          <pre class="schema-box">{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;$id&quot;: &quot;https://theguysaccount.github.io/new-america/schemas/open-books-hospital-medicare-spending.schema.json&quot;,
+  &quot;title&quot;: &quot;Open Books Medicare Hospital Spending Ledger Schema (Model Bill B, Sec. 203)&quot;,
+  &quot;description&quot;: &quot;Quarterly public-domain schema publishing per-hospital Medicare Part A &amp; Part B outlays, DRG/APC benchmarks, off-campus facility-fee share, and nonprofit charity-care comparisons.&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;required&quot;: [&quot;schema_version&quot;, &quot;reporting_period&quot;, &quot;published_at&quot;, &quot;hospitals&quot;],
+  &quot;properties&quot;: {
+    &quot;schema_version&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;const&quot;: &quot;1.0.0&quot; },
+    &quot;reporting_period&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;description&quot;: &quot;e.g., FY2026 or 2026-Q4&quot; },
+    &quot;published_at&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;format&quot;: &quot;date-time&quot; },
+    &quot;license&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;const&quot;: &quot;CC0-1.0&quot; },
+    &quot;hospitals&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;object&quot;,
+        &quot;required&quot;: [
+          &quot;cms_ccn&quot;,
+          &quot;facility_name&quot;,
+          &quot;state&quot;,
+          &quot;ownership_type&quot;,
+          &quot;medicare_part_a_outlays_usd&quot;,
+          &quot;medicare_part_b_outlays_usd&quot;,
+          &quot;off_campus_facility_fee_share_pct&quot;,
+          &quot;price_transparency_compliant&quot;
+        ],
+        &quot;properties&quot;: {
+          &quot;cms_ccn&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;description&quot;: &quot;6-character CMS Certification Number.&quot; },
+          &quot;facility_name&quot;: { &quot;type&quot;: &quot;string&quot; },
+          &quot;parent_health_system&quot;: { &quot;type&quot;: [&quot;string&quot;, &quot;null&quot;] },
+          &quot;city&quot;: { &quot;type&quot;: &quot;string&quot; },
+          &quot;state&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;pattern&quot;: &quot;^[A-Z]{2}$&quot; },
+          &quot;ownership_type&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;enum&quot;: [&quot;nonprofit&quot;, &quot;for_profit&quot;, &quot;government_public&quot;, &quot;critical_access_rural&quot;] },
+          &quot;medicare_part_a_outlays_usd&quot;: { &quot;type&quot;: &quot;number&quot;, &quot;minimum&quot;: 0 },
+          &quot;medicare_part_b_outlays_usd&quot;: { &quot;type&quot;: &quot;number&quot;, &quot;minimum&quot;: 0 },
+          &quot;off_campus_facility_fee_share_pct&quot;: { &quot;type&quot;: &quot;number&quot;, &quot;minimum&quot;: 0, &quot;maximum&quot;: 100 },
+          &quot;reported_charity_care_usd&quot;: { &quot;type&quot;: [&quot;number&quot;, &quot;null&quot;], &quot;minimum&quot;: 0 },
+          &quot;estimated_tax_exemption_benefit_usd&quot;: { &quot;type&quot;: [&quot;number&quot;, &quot;null&quot;], &quot;minimum&quot;: 0 },
+          &quot;price_transparency_compliant&quot;: { &quot;type&quot;: &quot;boolean&quot; },
+          &quot;top_service_benchmarks&quot;: {
+            &quot;type&quot;: &quot;array&quot;,
+            &quot;items&quot;: {
+              &quot;type&quot;: &quot;object&quot;,
+              &quot;required&quot;: [&quot;code_type&quot;, &quot;code&quot;, &quot;description&quot;, &quot;hospital_avg_medicare_usd&quot;, &quot;national_median_usd&quot;],
+              &quot;properties&quot;: {
+                &quot;code_type&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;enum&quot;: [&quot;DRG&quot;, &quot;APC&quot;] },
+                &quot;code&quot;: { &quot;type&quot;: &quot;string&quot; },
+                &quot;description&quot;: { &quot;type&quot;: &quot;string&quot; },
+                &quot;hospital_avg_medicare_usd&quot;: { &quot;type&quot;: &quot;number&quot;, &quot;minimum&quot;: 0 },
+                &quot;regional_median_usd&quot;: { &quot;type&quot;: [&quot;number&quot;, &quot;null&quot;], &quot;minimum&quot;: 0 },
+                &quot;national_median_usd&quot;: { &quot;type&quot;: &quot;number&quot;, &quot;minimum&quot;: 0 }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+</pre>
+        </div>
+        
+      </div>
+    </section>
+    
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-row">
+      <span><strong>New America</strong> — Open-Source Collaborative Legislative Workspace (CC0 1.0 Public Domain). Model discussion drafts; not official introduced legislation.</span>
+      <span>
+        <a href="https://github.com/theguysaccount/new-america" target="_blank" rel="noopener">GitHub Repo</a> &middot;
+        <a href="https://github.com/theguysaccount/new-america/discussions" target="_blank" rel="noopener">Discussions</a> &middot;
+        <a href="https://github.com/theguysaccount/new-america/issues/new/choose" target="_blank" rel="noopener">Propose Amendment</a>
+      </span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

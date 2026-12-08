@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://theguysaccount.github.io/new-america/schemas/open-books-congressional-holdings.schema.json",
+  "title": "Open Books Monthly Congressional & Senior Staff Financial Disclosure Ledger (Model Bill A)",
+  "description": "Public-domain monthly machine-readable schema for holdings, blind-trust certifications, permitted transactions, and civil penalties under Sec. 6 of the Congressional Financial Conflict Prevention Act (Model Bill A).",
+  "type": "object",
+  "required": ["schema_version", "reporting_month", "published_at", "publisher", "records"],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "reporting_month": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$",
+      "description": "Calendar month covered (YYYY-MM)."
+    },
+    "published_at": { "type": "string", "format": "date-time" },
+    "publisher": {
+      "type": "string",
+      "enum": ["clerk_of_the_house", "secretary_of_the_senate", "joint_open_books_portal"]
+    },
+    "license": { "type": "string", "const": "CC0-1.0" },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "official_id",
+          "full_name",
+          "chamber",
+          "role_tier",
+          "compliance_status",
+          "holdings",
+          "transactions",
+          "penalties"
+        ],
+        "properties": {
+          "official_id": { "type": "string", "description": "Bioguide ID (Members) or canonical Congressional Staff Registry ID." },
+          "full_name": { "type": "string" },
+          "chamber": { "type": "string", "enum": ["house", "senate", "joint"] },
+          "state_or_committee": { "type": "string" },
+          "role_tier": {
+            "type": "string",
+            "enum": [
+              "member_of_congress",
+              "senior_staff_gs15_120pct",
+              "chief_of_staff",
+              "committee_staff_director",
+              "general_counsel",
+              "legislative_director"
+            ]
+          },
+          "compliance_status": {
+            "type": "string",
+            "enum": ["compliant_divested", "compliant_blind_trust", "transition_window", "violation_pending", "violation_assessed"]
+          },
+          "blind_trust_certified": { "type": "boolean" },
+          "holdings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["owner", "asset_name", "asset_class", "permitted_category", "value_usd_min", "value_usd_max"],
+              "properties": {
+                "owner": { "type": "string", "enum": ["self", "spouse", "dependent_child", "joint"] },
+                "asset_name": { "type": "string" },
+                "ticker_or_cusip": { "type": ["string", "null"] },
+                "asset_class": {
+                  "type": "string",
+                  "enum": ["broad_etf_or_mutual_fund", "us_treasury", "municipal_bond", "retirement_tsp", "preexisting_small_business_or_farm", "qualified_blind_trust", "spousal_employer_equity_vesting", "prohibited_covered_investment"]
+                },
+                "permitted_category": { "type": "boolean" },
+                "value_usd_min": { "type": "number", "minimum": 0 },
+                "value_usd_max": { "type": "number", "minimum": 0 },
+                "recusal_filed": { "type": "boolean" }
+              }
+            }
+          },
+          "transactions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["transaction_date", "owner", "action", "asset_name", "amount_usd_exact_or_mid", "sec_1043_rollover"],
+              "properties": {
+                "transaction_date": { "type": "string", "format": "date" },
+                "owner": { "type": "string", "enum": ["self", "spouse", "dependent_child", "joint"] },
+                "action": { "type": "string", "enum": ["mandatory_divestment", "permitted_fund_purchase", "permitted_fund_sale", "spousal_vesting_sale", "prohibited_trade"] },
+                "asset_name": { "type": "string" },
+                "ticker_or_cusip": { "type": ["string", "null"] },
+                "amount_usd_exact_or_mid": { "type": "number", "minimum": 0 },
+                "sec_1043_rollover": { "type": "boolean" }
+              }
+            }
+          },
+          "penalties": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["determination_date", "violation_summary", "penalty_usd", "waived"],
+              "properties": {
+                "determination_date": { "type": "string", "format": "date" },
+                "violation_summary": { "type": "string" },
+                "penalty_usd": { "type": "number", "minimum": 0 },
+                "waived": { "type": "boolean", "description": "Must be false except documented 10-day clerical brokerage cure with full disgorgement." }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

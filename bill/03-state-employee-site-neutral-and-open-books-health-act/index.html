@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>State Employee Site-Neutral and Open Books Health Act — New America</title>
+<meta name="description" content="Open-source collaborative legislative workspace (CC0 1.0): Federal and State model bills, GPO PDFs, Open Books schemas, and participatory governance research.">
+<link rel="stylesheet" href="/new-america/assets/style.css">
+<script src="/new-america/assets/theme.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/new-america/">
+      <span class="brand-mark">N</span>
+      <span>New America</span>
+      <span class="brand-tag">CC0 Public Domain</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="/new-america/" class="active">Bills &amp; Forks</a>
+      <a href="/new-america/open-books/">Open Books Schemas</a>
+      <a href="/new-america/research/">Research</a>
+      <a href="/new-america/governance/">Governance</a>
+      <a href="https://github.com/theguysaccount/new-america" target="_blank" rel="noopener">GitHub ↗</a>
+      <button type="button" class="theme-btn" onclick="toggleTheme()" aria-label="Toggle color theme">
+        <span id="theme-label">Dark</span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+    <section class="bill-header">
+      <div class="container-narrow">
+        <div class="breadcrumb"><a href="/new-america/">← All Bills &amp; State Forks</a></div>
+        <div style="display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap;">
+          <span class="badge badge-state">STATE MODEL 3</span>
+          <span style="font-size:12.5px;color:var(--text-soft)">State Health Purchasing, Drug Net-Price &amp; Open Books Transparency</span>
+        </div>
+        <h1>State Employee Site-Neutral and Open Books Health Act</h1>
+        <p class="bill-long">AN ACT reforming State Employee Health Plan and State-regulated outpatient billing to establish site-neutral reimbursement for off-campus hospital outpatient services; reinvesting savings in rural hospital emergency standby capacity; requiring PBM prescription-drug list-versus-net price transparency; and publishing hospital spending on the State Open Books portal.</p>
+        <div class="card-anchor" style="margin-bottom:18px;">Statutory Anchor: State Employee Health Plan Procurement Statute; State All-Payer Claims Database (APCD) &amp; NASHP Model Framework</div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;">
+          <div class="segmented" role="tablist">
+            <button type="button" class="seg-btn active" onclick="switchView('memo', this)">Plain-English &amp; Trade-Offs</button>
+            <button type="button" class="seg-btn" onclick="switchView('statute', this)">Full Statutory Text</button>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <a class="btn btn-primary btn-sm" href="/new-america/pdfs/states/03-State-Employee-Site-Neutral-and-Open-Books-Health-Act.pdf" target="_blank" rel="noopener">Download GPO PDF</a>
+            <a class="btn btn-sm" href="https://github.com/theguysaccount/new-america/blob/main/states/03-state-employee-site-neutral-and-open-books-health-act.md" target="_blank" rel="noopener">View on GitHub</a>
+            <button type="button" class="btn btn-sm" onclick="openAmendModal('General Bill Feedback')">Propose Amendment</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container-narrow">
+      <section id="view-memo" class="view-panel active prose">
+        <h2>1. Statutory Lineage &amp; Context</h2>
+        <p>State-level fork of New America Model Bill B, leveraging states’ direct purchasing power over State Employee Health Plans (teachers, troopers, public workers) and Medicaid—drawing on National Academy for State Health Policy (NASHP) site-neutral model legislation without colliding with federal ERISA preemption.</p>
+
+        <h2>2. Section-by-Section Summary</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Section</th><th>Operative Provision</th></tr></thead>
+            <tbody><tr><td style='font-weight:700;white-space:nowrap'>Sec. 2</td><td>Enacts site-neutral outpatient rates and bans off-campus facility fees for the State Employee Health Plan, requires unique off-campus NPIs, exempts rural hospitals, and directs 25% of savings to rural ER standby grants.</td></tr><tr><td style='font-weight:700;white-space:nowrap'>Sec. 3</td><td>Requires 100% pass-through PBM contracting (banning hidden spread pricing) and quarterly public disclosure of drug list price (WAC) vs. net price actually paid.</td></tr><tr><td style='font-weight:700;white-space:nowrap'>Sec. 4</td><td>Publishes per-hospital State Health Plan &amp; Medicaid spending, procedure benchmarks, facility-fee shares, and nonprofit charity-care comparisons on an open public-domain Open Books JSON/CSV feed.</td></tr><tr><td style='font-weight:700;white-space:nowrap'>Sec. 5</td><td>Enforces via State plan contracting conditions and bars hospital balance-billing or extraordinary debt collection against public employees for prohibited facility fees.</td></tr></tbody>
+          </table>
+        </div>
+
+        <h2>3. First-Principles Design Guardrails</h2>
+        <ul><li>Targets State Employee Health Plans and Medicaid directly, avoiding ERISA preemption challenges that often block state mandates on self-insured private corporate plans.</li><li>Pairs site-neutral purchasing savings with a 25% Rural Emergency Standby Grant so rural hospitals gain transparent funding rather than losing emergency coverage.</li></ul>
+
+        <h2>4. Balanced Policy Trade-Offs &amp; Stakeholder Perspectives</h2>
+        <div class="tradeoff-grid">
+          <div class="tradeoff-card pro">
+            <h4>Case Advanced by Proponents</h4>
+            <p>NASHP policy analysts, state treasurers, public-employee unions, and taxpayer advocates argue using the State’s own market leverage immediately lowers state-budget healthcare costs and teacher/worker premiums, exposes hidden PBM spread pricing, and builds live proof points for broader commercial and federal reform.</p>
+          </div>
+          <div class="tradeoff-card con">
+            <h4>Objections &amp; Risks Raised by Critics</h4>
+            <p>State hospital associations (echoing American Hospital Association arguments) warn that cutting outpatient payments for large public-employee plans reduces hospital margins used to cross-subsidize uncompensated care and may cause dominant health systems to drop out of State plan networks; PBM groups contend banning spread pricing removes fixed-price risk-sharing options some employers prefer.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-statute" class="view-panel">
+        <div class="statute-sheet">
+          <p class="enacting-line">Be it enacted by the Legislature of the State of [State],</p>
+        <div class="statute-sec">
+          <div class="statute-sec-bar">
+            <div class="statute-sec-head">SECTION 1. SHORT TITLE.</div>
+            <button type="button" class="amend-link" onclick='openAmendModal("SECTION 1. SHORT TITLE.")'>Amend §</button>
+          </div>
+          <p class="s-p0">This Act may be cited as the “State Employee Site-Neutral and Open Books Health Act”.</p>
+        </div>
+        
+        <div class="statute-sec">
+          <div class="statute-sec-bar">
+            <div class="statute-sec-head">SEC. 2. SITE-NEUTRAL PURCHASING FOR THE STATE EMPLOYEE HEALTH PLAN.</div>
+            <button type="button" class="amend-link" onclick='openAmendModal("SEC. 2. SITE-NEUTRAL PURCHASING FOR THE STATE EMPLOYEE HEALTH PLAN.")'>Amend §</button>
+          </div>
+          <p class="s-p1">(a) SITE-NEUTRAL REIMBURSEMENT MANDATE.—Beginning with the next contract renewal cycle following enactment, the State Employee Health Plan (and any managed-care administrator contracting therewith) shall reimburse off-campus hospital outpatient departments for routine evaluation and management visits, standard diagnostic imaging, and outpatient physician-administered drugs at rates no greater than the Plan’s freestanding physician-office or ambulatory surgical center fee schedule.</p><p class="s-p1">(b) PROHIBITION ON FACILITY FEES AND UNIQUE NPI BILLING.—No hospital or health system contracting with the State Employee Health Plan may assess a separate outpatient facility fee to covered public employees, teachers, or retirees for services subject to subsection (a). Every off-campus outpatient location shall submit claims using a distinct location-specific National Provider Identifier (NPI).</p><p class="s-p1">(c) RURAL HOSPITAL EMERGENCY STANDBY REINVESTMENT.—Critical Access Hospitals and designated rural safety-net hospitals are exempt from subsection (a) for emergency-adjacent care. Twenty-five percent of net annual State Employee Health Plan savings under subsection (a) shall be appropriated to a State Rural Emergency Standby Grant supporting 24-hour rural emergency rooms and obstetrics readiness.</p>
+        </div>
+        
+        <div class="statute-sec">
+          <div class="statute-sec-bar">
+            <div class="statute-sec-head">SEC. 3. PBM LIST-VERSUS-NET DRUG PRICE TRANSPARENCY AND SPREAD BAN.</div>
+            <button type="button" class="amend-link" onclick='openAmendModal("SEC. 3. PBM LIST-VERSUS-NET DRUG PRICE TRANSPARENCY AND SPREAD BAN.")'>Amend §</button>
+          </div>
+          <p class="s-p1">(a) FULL PASS-THROUGH CONTRACTING.—Every Pharmacy Benefit Manager (PBM) contracting with the State Employee Health Plan or State Medicaid managed-care program shall operate on a 100 percent transparent pass-through model, prohibiting spread pricing (billing the State more than the amount reimbursed to the dispensing pharmacy) and remitting 100 percent of manufacturer rebates directly to the State plan or patient at the point of sale.</p><p class="s-p1">(b) QUARTERLY LIST-AND-NET PUBLIC REPORT.—Contracting PBMs and insurers shall submit quarterly public datasets showing, by National Drug Code (NDC), the Wholesale Acquisition Cost (list price), the actual net price paid by the State plan after all rebates and concessions, and median employee out-of-pocket cost.</p>
+        </div>
+        
+        <div class="statute-sec">
+          <div class="statute-sec-bar">
+            <div class="statute-sec-head">SEC. 4. STATE OPEN BOOKS HOSPITAL SPENDING PORTAL.</div>
+            <button type="button" class="amend-link" onclick='openAmendModal("SEC. 4. STATE OPEN BOOKS HOSPITAL SPENDING PORTAL.")'>Amend §</button>
+          </div>
+          <p class="s-p1">(a) PUBLIC HOSPITAL SPENDING LEDGER.—Not later than 180 days after enactment and updated quarterly, the State Health Authority (utilizing the State All-Payer Claims Database and State Employee Health Plan claims) shall publish on the State Open Books portal, by individual hospital and parent health system—</p><p class="s-p2">(1) total annual State Employee Health Plan and State Medicaid payments per hospital;</p><p class="s-p2">(2) hospital-specific average prices for the 100 most common inpatient and outpatient procedures compared to State medians;</p><p class="s-p2">(3) the share of hospital outpatient billings attributable to off-campus facility fees; and</p><p class="s-p2">(4) nonprofit hospital charity-care outlays compared against State and local property and income tax exemptions.</p><p class="s-p1">(b) OPEN PUBLIC-DOMAIN FEED.—All datasets under section 3(b) and subsection (a) shall be released in non-proprietary JSON and CSV formats under an open public-domain feed requiring no login or fee, compatible with independent civic portals such as ACP’s Open Books site, while strictly de-identifying patient records under HIPAA.</p>
+        </div>
+        
+        <div class="statute-sec">
+          <div class="statute-sec-bar">
+            <div class="statute-sec-head">SEC. 5. ENFORCEMENT, SEVERABILITY, AND EFFECTIVE DATE.</div>
+            <button type="button" class="amend-link" onclick='openAmendModal("SEC. 5. ENFORCEMENT, SEVERABILITY, AND EFFECTIVE DATE.")'>Amend §</button>
+          </div>
+          <p class="s-p1">(a) CONTRACT COMPLIANCE AND COLLECTION BAR.—Compliance with sections 2 through 4 is an enforceable condition of participation in the State Employee Health Plan. A noncompliant hospital may not balance-bill public employees or initiate extraordinary debt collection for barred facility fees.</p><p class="s-p1">(b) SEVERABILITY AND EFFECTIVE DATE.—If any provision of this Act is held invalid, the remainder shall not be affected. This Act takes effect 180 days after enactment.</p>
+        </div>
+        
+        </div>
+      </section>
+    </div>
+
+    <div class="modal-backdrop" id="amend-modal" role="dialog" aria-modal="true" aria-labelledby="amend-title">
+      <div class="modal">
+        <div class="modal-head">
+          <h3 id="amend-title">Propose a Civic Amendment</h3>
+          <button type="button" class="btn btn-sm" onclick="closeAmendModal()">Close</button>
+        </div>
+        <p style="font-size:13px;color:var(--text-muted);margin-top:0;">
+          No Git knowledge required. Draft your change below to open a pre-filled public GitHub Amendment Issue or copy a clean memo for your elected representative.
+        </p>
+        <div class="field">
+          <label for="am-sec">Target Section</label>
+          <input id="am-sec" type="text" readonly>
+        </div>
+        <div class="field">
+          <label for="am-change">Proposed Change &amp; Rationale</label>
+          <textarea id="am-change" placeholder="Describe the exact text change, guardrail, or clarification you recommend..."></textarea>
+        </div>
+        <div class="field">
+          <label for="am-tradeoff">Possible Trade-Offs or Counterarguments</label>
+          <textarea id="am-tradeoff" placeholder="Who might reasonably object to this edit, and how should it be balanced?"></textarea>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;">
+          <button type="button" class="btn btn-sm" onclick="copyMemoText()" id="copy-btn">Copy Legislator Memo</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="launchGithubIssue()">Open Pre-Filled GitHub Issue ↗</button>
+        </div>
+      </div>
+    </div>
+    
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-row">
+      <span><strong>New America</strong> — Open-Source Collaborative Legislative Workspace (CC0 1.0 Public Domain). Model discussion drafts; not official introduced legislation.</span>
+      <span>
+        <a href="https://github.com/theguysaccount/new-america" target="_blank" rel="noopener">GitHub Repo</a> &middot;
+        <a href="https://github.com/theguysaccount/new-america/discussions" target="_blank" rel="noopener">Discussions</a> &middot;
+        <a href="https://github.com/theguysaccount/new-america/issues/new/choose" target="_blank" rel="noopener">Propose Amendment</a>
+      </span>
+    </div>
+  </div>
+</footer>
+<script>
+    const BILL_LABEL = "STATE MODEL 3 \u2014 State Employee Site-Neutral and Open Books Health Act";
+    const REPO = "https://github.com/theguysaccount/new-america";
+    function switchView(name, btn) {
+      document.querySelectorAll('.view-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('view-' + name).classList.add('active');
+      document.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+    }
+    function openAmendModal(secName) {
+      document.getElementById('am-sec').value = secName;
+      document.getElementById('amend-modal').classList.add('open');
+    }
+    function closeAmendModal() {
+      document.getElementById('amend-modal').classList.remove('open');
+    }
+    function composeBody() {
+      const sec = document.getElementById('am-sec').value;
+      const chg = document.getElementById('am-change').value.trim() || '(Describe proposed change)';
+      const trd = document.getElementById('am-tradeoff').value.trim() || '(Note key trade-offs)';
+      return `Target Bill: ${BILL_LABEL}\nSection: ${sec}\n\nProposed Change & Rationale:\n${chg}\n\nPossible Trade-Offs / Counterarguments:\n${trd}`;
+    }
+    function launchGithubIssue() {
+      const sec = document.getElementById('am-sec').value;
+      const title = `[Amendment]: ${BILL_LABEL} (${sec})`;
+      const url = `${REPO}/issues/new?labels=stage:draft,amendment&title=${encodeURIComponent(title)}&body=${encodeURIComponent(composeBody())}`;
+      window.open(url, '_blank', 'noopener');
+    }
+    function copyMemoText() {
+      navigator.clipboard.writeText(composeBody()).then(() => {
+        const btn = document.getElementById('copy-btn');
+        btn.textContent = 'Copied ✓';
+        setTimeout(() => btn.textContent = 'Copy Legislator Memo', 2000);
+      });
+    }
+    </script>
+</body>
+</html>

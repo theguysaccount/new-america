@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Governance Charter &amp; Participatory Architecture — New America</title>
+<meta name="description" content="Open-source collaborative legislative workspace (CC0 1.0): Federal and State model bills, GPO PDFs, Open Books schemas, and participatory governance research.">
+<link rel="stylesheet" href="/new-america/assets/style.css">
+<script src="/new-america/assets/theme.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/new-america/">
+      <span class="brand-mark">N</span>
+      <span>New America</span>
+      <span class="brand-tag">CC0 Public Domain</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="/new-america/">Bills &amp; Forks</a>
+      <a href="/new-america/open-books/">Open Books Schemas</a>
+      <a href="/new-america/research/">Research</a>
+      <a href="/new-america/governance/" class="active">Governance</a>
+      <a href="https://github.com/theguysaccount/new-america" target="_blank" rel="noopener">GitHub ↗</a>
+      <button type="button" class="theme-btn" onclick="toggleTheme()" aria-label="Toggle color theme">
+        <span id="theme-label">Dark</span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+    <section class="bill-header">
+      <div class="container-narrow">
+        <div class="eyebrow">New America Charter • Bridging Consensus &amp; Anti-Capture Safeguards</div>
+        <h1>Governance Charter &amp; Participatory Architecture</h1>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;"><a href="#1-core-principles" class="btn btn-sm">1. Core Principles</a><a href="#2-lifecycle-of-a-bill-or-amendment" class="btn btn-sm">2. Lifecycle of a Bill or Amendment</a><a href="#3-anti-capture-anti-astroturfing-safeguards" class="btn btn-sm">3. Anti-Capture &amp; Anti-Astroturfing Safeguards</a><a href="#4-expanding-participation-beyond-github" class="btn btn-sm">4. Expanding Participation Beyond GitHub</a></div>
+      </div>
+    </section>
+    <section class="section-block">
+      <div class="container-narrow prose">
+        <p><strong>New America</strong> is a nonpartisan, public-domain open-source workspace for collaboratively drafting, redlining, stress-testing, and publishing ready-to-introduce federal and state legislation.</p>
+<p>This charter establishes how decisions are made so the repository remains <strong>open to every voice, resistant to faction or lobbyist capture, and grounded in verifiable statutory reality</strong>.</p>
+<hr>
+<h2 id="1-core-principles">1. Core Principles</h2>
+<ol><li><strong>Public Domain by Default (<code>CC0 1.0</code>)</strong>: Every bill, amendment, and policy brief merged into this repository belongs to the public. Any citizen, civic group, state legislator, ballot coalition, or Member of Congress may copy, adapt, or introduce any draft without permission or attribution requirements.</li><li><strong>Voice Is Never Sold</strong>: Influence in this workspace is never tied to financial donations, token holdings, corporate sponsorship, or institutional prestige. Arguments are evaluated solely on statutory accuracy, empirical grounding, and cross-perspective durability.</li><li><strong>Bridging Consensus Over Loudest Faction</strong>: Borrowing from Taiwan’s <strong>vTaiwan / Polis</strong> bridging-consensus methodology and Stanford’s <strong>Deliberative Polling</strong>, proposals advance not by simple partisan upvoting, but by demonstrating that they resolve real objections across multiple stakeholder groups.</li><li><strong>Mandatory Trade-Off Honesty</strong>: No bill may be merged without a balanced <strong>Non-Statutory Explanatory Memorandum</strong> explicitly documenting: - Existing U.S. Code / State Code baseline (never restating existing law as new); - Concentrated costs vs. dispersed benefits; - The strongest substantive objections raised by critics and affected industries or communities.</li><li><strong>Single-Subject Discipline</strong>: Every bill targets one clear structural bottleneck. Bundling unrelated ideological riders into omnibus packages is prohibited.</li></ol>
+<hr>
+<h2 id="2-lifecycle-of-a-bill-or-amendment">2. Lifecycle of a Bill or Amendment</h2>
+<p>Every legislative vehicle moves through five transparent stages tracked via GitHub labels:</p>
+<div class="table-wrap"><table><thead><tr><th>Stage</th><th>Label</th><th>Requirements to Advance</th></tr></thead><tbody><tr><td><strong>1. Problem Discovery</strong></td><td><code>stage:problem</code></td><td>Filed via GitHub Issue citing empirical evidence, affected communities, and why the status quo stalls (collective-action or structural diagnosis).</td></tr><tr><td><strong>2. Discussion Draft</strong></td><td><code>stage:draft</code></td><td>Pull Request adding statutory text anchored to real U.S. Code / state citations + an initial balanced Explanatory Memorandum.</td></tr><tr><td><strong>3. Adversarial Red-Team</strong></td><td><code>stage:red-team</code></td><td>Open review period (minimum 7 days) specifically soliciting edge cases, legal/constitutional defects, unintended economic costs, and affected-community feedback via <code>flag-tradeoff-or-risk</code> Issues.</td></tr><tr><td><strong>4. Bridging Revision</strong></td><td><code>stage:bridging</code></td><td>Author or contributors incorporate narrow guardrails addressing legitimate second-order risks—or document clearly in the Memo why an objection remains an irreconcilable value trade-off.</td></tr><tr><td><strong>5. Release Packet</strong></td><td><code>stage:release</code></td><td>Merged to <code>main</code>, auto-compiled into a GPO-style line-numbered PDF (<code>pdfs/</code>) + diffable Markdown (<code>bills/</code>), tagged with a semantic version (e.g., <code>v1.1.0</code>), and ready for legislative handoff or state-level forking.</td></tr></tbody></table></div>
+<hr>
+<h2 id="3-anti-capture-anti-astroturfing-safeguards">3. Anti-Capture &amp; Anti-Astroturfing Safeguards</h2>
+<p>Lessons from open-source DAOs, digital consultations, and legislative lobbying show that open repos can be gamed by coordinated factions or bots. To prevent capture:</p>
+<ul><li><strong>Reasoning Beats Vote Counts</strong>: Reaction emojis (<code>:+1:</code> / <code>:-1:</code>) and repetitive &quot;me too&quot; comments never override documented legal defects or unaddressed stakeholder harms. Maintainers evaluate <em>unique substantive arguments</em>, not raw comment volume.</li><li><strong>Conflict-of-Interest Disclosure</strong>: Contributors representing a regulated industry, trade association, labor union, PAC, or advocacy organization are expected to disclose that affiliation clearly in their Issue or PR—not to exclude their input (domain experts spot real edge cases), but to ensure total transparency.</li><li><strong>Forking Is a Feature, Not a Bug</strong>: If two coalitions reach a genuine philosophical impasse (for example, technology-neutral permitting vs. clean-only permitting, or federal preemption vs. state-floor repair rights), either group may maintain a clearly named <strong>state fork</strong> or <strong>alternative bill variant</strong> under <code>bills/variants/</code> with its own trade-off memo, rather than fighting an endless edit war.</li></ul>
+<hr>
+<h2 id="4-expanding-participation-beyond-github">4. Expanding Participation Beyond GitHub</h2>
+<p>GitHub is ideal for exact line-by-line legislative version control, but most Americans do not use Git. To make sure <em>everyone</em> has a voice:</p>
+<ol><li><strong>Plain-Language Mirroring</strong>: Every bill pairs formal statutory language with a plain-English 1-page Explanatory Memorandum and downloadable PDF readable by any citizen or town-hall group.</li><li><strong>Bridging Polls &amp; Offline Town Halls</strong>: Maintainers and local chapters are encouraged to run accessible <strong>Polis</strong> sentiment maps, local library/community listening sessions, and stratified <strong>Deliberative Polling</strong> workshops—translating community insights directly into attributed GitHub Issues and Pull Requests.</li><li><strong>Open Books Data Integration</strong>: Transparency provisions across bills are designed to output open public-domain CSV/JSON feeds compatible with civic portals such as ACP’s Open Books site and nonpartisan budget/spending trackers, closing the loop between <em>passing laws</em> and <em>verifying outcomes</em>.</li></ol>
+        
+    <h2 id="polis-bridging">5. Polis Bridging-Consensus Integration</h2>
+    <div class="callout">
+      <strong>Ready for Live Citizen Deliberation:</strong> This workspace is structured to pair directly with
+      <a href="https://pol.is" target="_blank" rel="noopener">Polis</a> (the open-source bridging-consensus tool
+      pioneered in Taiwan’s vTaiwan consultations). Any chapter or maintainer can spin up a free Polis conversation
+      for a bill, embed it directly on the bill’s page, and translate cross-cluster consensus statements into
+      Pull Requests—never using synthetic or fabricated poll data.
+    </div>
+    
+      </div>
+    </section>
+    
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-row">
+      <span><strong>New America</strong> — Open-Source Collaborative Legislative Workspace (CC0 1.0 Public Domain). Model discussion drafts; not official introduced legislation.</span>
+      <span>
+        <a href="https://github.com/theguysaccount/new-america" target="_blank" rel="noopener">GitHub Repo</a> &middot;
+        <a href="https://github.com/theguysaccount/new-america/discussions" target="_blank" rel="noopener">Discussions</a> &middot;
+        <a href="https://github.com/theguysaccount/new-america/issues/new/choose" target="_blank" rel="noopener">Propose Amendment</a>
+      </span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

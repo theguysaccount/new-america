@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://theguysaccount.github.io/new-america/schemas/open-books-drug-list-vs-net.schema.json",
+  "title": "Open Books Prescription Drug List-Price vs. Actual Net-Price Schema (Model Bill B, Sec. 202)",
+  "description": "Quarterly machine-readable schema reporting Wholesale Acquisition Cost (list price) alongside actual post-rebate, post-PBM-spread net prices paid across Medicare, commercial payers, and cash.",
+  "type": "object",
+  "required": ["schema_version", "reporting_quarter", "published_at", "drugs"],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "reporting_quarter": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-Q[1-4]$"
+    },
+    "published_at": { "type": "string", "format": "date-time" },
+    "license": { "type": "string", "const": "CC0-1.0" },
+    "drugs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "ndc_11",
+          "brand_or_generic_name",
+          "manufacturer_name",
+          "unit_measure",
+          "wac_list_price_usd",
+          "net_price_actually_paid_usd",
+          "median_patient_oop_usd"
+        ],
+        "properties": {
+          "ndc_11": { "type": "string", "pattern": "^[0-9]{11}$" },
+          "brand_or_generic_name": { "type": "string" },
+          "nonproprietary_name": { "type": "string" },
+          "manufacturer_name": { "type": "string" },
+          "unit_measure": { "type": "string", "description": "e.g., 30-day supply, single infusion vial, per tablet" },
+          "wac_list_price_usd": { "type": "number", "minimum": 0 },
+          "net_price_actually_paid_usd": {
+            "type": "object",
+            "required": ["medicare_part_b", "medicare_part_d", "commercial_aggregate", "cash_self_pay"],
+            "properties": {
+              "medicare_part_b": { "type": ["number", "null"], "minimum": 0 },
+              "medicare_part_d": { "type": ["number", "null"], "minimum": 0 },
+              "commercial_aggregate": { "type": ["number", "null"], "minimum": 0 },
+              "cash_self_pay": { "type": ["number", "null"], "minimum": 0 }
+            }
+          },
+          "list_to_net_spread_pct": { "type": ["number", "null"] },
+          "median_patient_oop_usd": { "type": "number", "minimum": 0 }
+        }
+      }
+    }
+  }
+}
