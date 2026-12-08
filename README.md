@@ -1,7 +1,8 @@
 # New America — Open-Source Collaborative Legislative Workspace
 
 > **Legislation-as-Code • Public Domain (`CC0 1.0`) • Everyone Has a Voice**  
-> **Live Civic Web Hub (No Git Required):** https://theguysaccount.github.io/new-america/
+> **Live Interactive Visualizer on America.co:** https://america.co/bills  
+> **Standalone GitHub Pages Mirror:** https://theguysaccount.github.io/new-america/
 
 **New America** is an open-source collaborative workspace for drafting, redlining, stress-testing, and publishing statutory-grade Federal and State discussion drafts—paired with machine-readable Open Books data schemas, balanced trade-off memoranda, automated CI validation, and open research on participatory civic governance.
 
