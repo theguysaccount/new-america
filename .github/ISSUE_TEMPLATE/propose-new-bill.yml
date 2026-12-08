@@ -1,0 +1,46 @@
+name: Propose a New Bill
+description: Propose a new single-subject federal or state model bill for collaborative drafting.
+title: "[New Bill]: "
+labels: ["stage:problem", "new-bill"]
+body:
+  - type: markdown
+    attributes:
+      value: "Use this form to propose a new single-subject bill. No legal or coding background is required—clear plain English and real evidence are best."
+  - type: input
+    id: domain
+    attributes:
+      label: Policy Domain & Level
+      placeholder: "e.g., Federal / State — Housing, Healthcare, Ethics, Infrastructure, Labor"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What structural failure or bottleneck does this solve?
+      description: Explain who is harmed today and why existing law hasn't solved it.
+    validations:
+      required: true
+  - type: textarea
+    id: mechanism
+    attributes:
+      label: Proposed Plain-English Mechanism
+      description: What bright-line rule, disclosure, or funding change should the bill enact?
+    validations:
+      required: true
+  - type: textarea
+    id: tradeoffs
+    attributes:
+      label: Strongest Counterarguments & Guardrails
+      description: Who might reasonably oppose this, what unintended side effects could occur, and how should the bill address them?
+    validations:
+      required: true
+  - type: input
+    id: citations
+    attributes:
+      label: Relevant Existing Law or Sources (Optional)
+      placeholder: "e.g., U.S. Code sections, state precedents, GAO/CBO/think-tank studies"
+  - type: input
+    id: affiliation
+    attributes:
+      label: Affiliation Disclosure (Optional)
+      placeholder: "e.g., Independent citizen, farmer, renter, trade group, nonprofit, local official"

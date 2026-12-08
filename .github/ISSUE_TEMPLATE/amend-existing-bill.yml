@@ -1,0 +1,38 @@
+name: Suggest an Amendment to an Existing Bill
+description: Propose adding, modifying, or removing a specific section or line in one of the model bills.
+title: "[Amendment]: "
+labels: ["stage:draft", "amendment"]
+body:
+  - type: dropdown
+    id: bill
+    attributes:
+      label: Target Bill
+      options:
+        - "Model Bill A — Congressional Financial Conflict Prevention Act"
+        - "Model Bill B — Patient Price Clarity and Site-Neutral Outpatient Care Act"
+        - "Model Bill C — Honest Upfront Pricing Act"
+        - "Model Bill D — Fair Access to Diagnostic and Repair Data Act"
+        - "Model Bill E — Clean Infrastructure Permitting Capacity and Accountability Act"
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: Section & Line Reference
+      placeholder: "e.g., Sec. 4(b), PDF page 3, lines 12–18"
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: Proposed Change & Rationale
+      description: Describe the exact edit you recommend and why it improves the bill.
+    validations:
+      required: true
+  - type: textarea
+    id: counterargument
+    attributes:
+      label: Possible Trade-Offs or Objections
+      description: Could this amendment create new compliance burdens, loopholes, or coalition friction?
+    validations:
+      required: true

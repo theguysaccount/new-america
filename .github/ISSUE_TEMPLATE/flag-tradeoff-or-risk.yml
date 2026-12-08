@@ -1,0 +1,35 @@
+name: Flag a Trade-Off, Loophole, or Legal Risk
+description: Adversarial red-team review — flag unintended consequences, constitutional/statutory flaws, or missing stakeholder voices.
+title: "[Red-Team]: "
+labels: ["stage:red-team", "tradeoff-review"]
+body:
+  - type: dropdown
+    id: bill
+    attributes:
+      label: Target Bill or Research Document
+      options:
+        - "Model Bill A — Congressional Financial Conflict Prevention Act"
+        - "Model Bill B — Patient Price Clarity and Site-Neutral Outpatient Care Act"
+        - "Model Bill C — Honest Upfront Pricing Act"
+        - "Model Bill D — Fair Access to Diagnostic and Repair Data Act"
+        - "Model Bill E — Clean Infrastructure Permitting Capacity and Accountability Act"
+        - "Research / Governance Charter"
+    validations:
+      required: true
+  - type: textarea
+    id: risk
+    attributes:
+      label: Specific Loophole, Legal Conflict, or Unintended Harm
+      description: Cite the exact section, existing statute, or real-world edge case that breaks or creates harm.
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: Suggested Guardrail or Redline (Optional)
+      description: How could the statutory text be narrowed or improved to mitigate this risk?
+  - type: input
+    id: affiliation
+    attributes:
+      label: Affiliation / Domain Perspective (Optional)
+      placeholder: "e.g., Rural hospital administrator, administrative lawyer, independent mechanic, renter"
